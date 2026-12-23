@@ -1,0 +1,641 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   DESIGN TOKENS — Strictly Bordo (#6C151E), Green (#0F3D3A), Cream (#F5DABF)
+   Inspired by the uploaded color palette & editorial gradient-serif reference
+   ============================================================================ */
+:root {
+  --color-bordo: #6c151e;
+  --color-green: #0f3d3a;
+  --color-cream: #f5dabf;
+
+  /* Light mode — Warm Cream canvas with crisp Bordo & Green accents */
+  --bg-base: #f5dabf;
+  --bg-elevated: #fbf3ea;
+  --text-primary: #24090c;
+  --text-secondary: #3f2822;
+  --text-muted: #65453d;
+  --glass-bg: rgba(251, 243, 234, 0.56);
+  --glass-bg-strong: rgba(251, 243, 234, 0.78);
+  --glass-border: rgba(108, 21, 30, 0.2);
+  --glass-border-glow: rgba(15, 61, 58, 0.42);
+  --glass-highlight: rgba(255, 252, 248, 0.82);
+  --grid-line: rgba(15, 61, 58, 0.065);
+  --nav-bg: rgba(245, 218, 191, 0.72);
+  --input-bg: rgba(255, 250, 244, 0.68);
+  --accent-chip-bg: rgba(15, 61, 58, 0.1);
+  --accent-chip-border: rgba(15, 61, 58, 0.26);
+  --accent-chip-text: #0f3d3a;
+
+  /* Reference typography gradient sweep: deep obsidian-bordo -> bordo -> green */
+  --serif-gradient: linear-gradient(
+    102deg,
+    #1c0407 0%,
+    #6c151e 38%,
+    #0f3d3a 78%,
+    #19615c 100%
+  );
+  --serif-gradient-bordo: linear-gradient(
+    102deg,
+    #1a0406 0%,
+    #6c151e 55%,
+    #a82a38 100%
+  );
+  --serif-gradient-green: linear-gradient(
+    102deg,
+    #041211 0%,
+    #0f3d3a 58%,
+    #1f736d 100%
+  );
+}
+
+html.dark {
+  /* Dark mode — Deep Green/Bordo obsidian canvas with luminous Cream glass */
+  --bg-base: #071918;
+  --bg-elevated: #0d2927;
+  --text-primary: #f5dabf;
+  --text-secondary: #e3c7ab;
+  --text-muted: #b99f88;
+  --glass-bg: rgba(15, 61, 58, 0.28);
+  --glass-bg-strong: rgba(10, 38, 36, 0.66);
+  --glass-border: rgba(245, 218, 191, 0.18);
+  --glass-border-glow: rgba(245, 218, 191, 0.44);
+  --glass-highlight: rgba(245, 218, 191, 0.22);
+  --grid-line: rgba(245, 218, 191, 0.045);
+  --nav-bg: rgba(7, 25, 24, 0.68);
+  --input-bg: rgba(6, 23, 22, 0.56);
+  --accent-chip-bg: rgba(108, 21, 30, 0.36);
+  --accent-chip-border: rgba(245, 218, 191, 0.26);
+  --accent-chip-text: #f5dabf;
+
+  /* Reference typography gradient sweep adapted for dark canvas */
+  --serif-gradient: linear-gradient(
+    102deg,
+    #f5dabf 0%,
+    #fbf3ea 30%,
+    #d6727c 64%,
+    #63bdb6 100%
+  );
+  --serif-gradient-bordo: linear-gradient(
+    102deg,
+    #fbf3ea 0%,
+    #f5dabf 40%,
+    #d45a67 100%
+  );
+  --serif-gradient-green: linear-gradient(
+    102deg,
+    #f5dabf 0%,
+    #88cfc9 58%,
+    #2f928b 100%
+  );
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  ::selection {
+    background: #6c151e;
+    color: #f5dabf;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #f5dabf;
+    outline-offset: 2px;
+  }
+
+  html.light *:focus-visible {
+    outline-color: #6c151e;
+  }
+}
+
+/* ============================================================================
+   SIGNATURE EDITORIAL SERIF DISPLAY EFFECT (Matches representation image)
+   High-contrast serif, tight leading & tracking, directional gradient sweep
+   ============================================================================ */
+.editorial-serif {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-weight: 800;
+  letter-spacing: -0.036em;
+  line-height: 0.96;
+  font-feature-settings: 'liga' 1, 'kern' 1, 'dlig' 1;
+}
+
+.serif-gradient {
+  background-image: var(--serif-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  /* Prevent descender clipping on italic/bold serif glyphs */
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.serif-gradient-bordo {
+  background-image: var(--serif-gradient-bordo);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.serif-gradient-green {
+  background-image: var(--serif-gradient-green);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+/* Subtle shimmer movement on hover for hero/display titles */
+.serif-sweep-animated {
+  background-size: 165% 100%;
+  background-position: 0% 50%;
+  transition: background-position 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.serif-sweep-animated:hover {
+  background-position: 100% 50%;
+}
+
+/* ============================================================================
+   GLOSSY GLASSMORPHISM SURFACES
+   ============================================================================ */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(135%);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 16px 42px -16px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 0 var(--glass-highlight),
+    inset 0 -1px 0 0 rgba(108, 21, 30, 0.14);
+}
+
+html.light .glass-panel {
+  box-shadow:
+    0 16px 42px -18px rgba(108, 21, 30, 0.2),
+    inset 0 1px 0 0 rgba(255, 253, 249, 0.9),
+    inset 0 -1px 0 0 rgba(15, 61, 58, 0.08);
+}
+
+.glass-panel-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(26px) saturate(145%);
+  -webkit-backdrop-filter: blur(26px) saturate(145%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 22px 54px -20px rgba(0, 0, 0, 0.56),
+    inset 0 1px 0 0 var(--glass-highlight);
+}
+
+html.light .glass-panel-strong {
+  box-shadow:
+    0 20px 50px -22px rgba(108, 21, 30, 0.24),
+    inset 0 1px 0 0 rgba(255, 253, 249, 0.92);
+}
+
+.glass-nav {
+  background: var(--nav-bg);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.glass-chip {
+  background: var(--accent-chip-bg);
+  border: 1px solid var(--accent-chip-border);
+  color: var(--accent-chip-text);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-input {
+  background: var(--input-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.glass-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.8;
+}
+
+.glass-input:focus {
+  border-color: var(--glass-border-glow);
+  box-shadow: 0 0 0 3px rgba(108, 21, 30, 0.24);
+  outline: none;
+}
+
+html.dark .glass-input:focus {
+  box-shadow: 0 0 0 3px rgba(245, 218, 191, 0.18);
+}
+
+/* Keep browser autofill styling matched to the glass theme */
+.glass-input:-webkit-autofill,
+.glass-input:-webkit-autofill:hover,
+.glass-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text-primary);
+  caret-color: var(--text-primary);
+  box-shadow: 0 0 0 1000px #f8ebe0 inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+html.dark .glass-input:-webkit-autofill,
+html.dark .glass-input:-webkit-autofill:hover,
+html.dark .glass-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #f5dabf;
+  caret-color: #f5dabf;
+  box-shadow: 0 0 0 1000px #09211f inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Primary & Secondary Glossy Buttons */
+.btn-bordo {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #8a1e2a 0%, #6c151e 52%, #4b0e16 100%);
+  color: #f5dabf;
+  border: 1px solid rgba(245, 218, 191, 0.36);
+  box-shadow:
+    0 12px 28px -10px rgba(108, 21, 30, 0.72),
+    inset 0 1px 0 rgba(251, 243, 234, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.btn-bordo:hover {
+  filter: brightness(1.09);
+  box-shadow:
+    0 16px 34px -10px rgba(108, 21, 30, 0.85),
+    inset 0 1px 0 rgba(251, 243, 234, 0.45);
+}
+
+.btn-bordo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(245, 218, 191, 0.26) 48%,
+    transparent 76%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.65s ease;
+}
+
+.btn-bordo:hover::after {
+  transform: translateX(120%);
+}
+
+.btn-glass-green {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(15, 61, 58, 0.86) 0%, rgba(11, 47, 44, 0.9) 100%);
+  color: #f5dabf;
+  border: 1px solid rgba(245, 218, 191, 0.3);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 12px 28px -12px rgba(15, 61, 58, 0.72),
+    inset 0 1px 0 rgba(245, 218, 191, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.btn-glass-green:hover {
+  border-color: rgba(245, 218, 191, 0.56);
+  box-shadow:
+    0 16px 32px -12px rgba(15, 61, 58, 0.86),
+    inset 0 1px 0 rgba(245, 218, 191, 0.38);
+}
+
+/* ============================================================================
+   SUBTLE MINECRAFT-INSPIRED VOXEL GRID & BLOCKY CSS ACCENTS (Original Shapes)
+   ============================================================================ */
+.voxel-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.voxel-corner-mark {
+  position: relative;
+}
+
+.voxel-corner-mark::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid #f5dabf;
+  border-left: 2px solid #f5dabf;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+html.light .voxel-corner-mark::before {
+  border-color: #6c151e;
+}
+
+/* Pure CSS 3D Isometric Floating Cubes */
+.voxel-scene {
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+
+.voxel-cube {
+  position: relative;
+  transform-style: preserve-3d;
+  width: var(--cube-size, 64px);
+  height: var(--cube-size, 64px);
+  transform: rotateX(-24deg) rotateY(32deg);
+}
+
+.voxel-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(245, 218, 191, 0.45);
+  box-shadow: inset 0 0 18px rgba(245, 218, 191, 0.14);
+  backface-visibility: visible;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* Inner subtle voxel bevel lines */
+.voxel-face::after {
+  content: '';
+  position: absolute;
+  inset: 14%;
+  border: 1px solid rgba(245, 218, 191, 0.18);
+  pointer-events: none;
+}
+
+.voxel-front {
+  transform: translateZ(calc(var(--cube-size, 64px) / 2));
+}
+.voxel-back {
+  transform: rotateY(180deg) translateZ(calc(var(--cube-size, 64px) / 2));
+}
+.voxel-right {
+  transform: rotateY(90deg) translateZ(calc(var(--cube-size, 64px) / 2));
+}
+.voxel-left {
+  transform: rotateY(-90deg) translateZ(calc(var(--cube-size, 64px) / 2));
+}
+.voxel-top {
+  transform: rotateX(90deg) translateZ(calc(var(--cube-size, 64px) / 2));
+}
+.voxel-bottom {
+  transform: rotateX(-90deg) translateZ(calc(var(--cube-size, 64px) / 2));
+}
+
+/* Subtle dot/pixel grain overlay */
+.ambient-grain {
+  background-image: radial-gradient(rgba(245, 218, 191, 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* ============================================================================
+   3D GLOSSY INTERACTIVE GLOBE (Bordo / Green / Cream)
+   ============================================================================ */
+.globe-sphere {
+  position: relative;
+  border-radius: 9999px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 32% 26%, rgba(245, 218, 191, 0.42) 0%, rgba(42, 138, 131, 0.25) 26%, rgba(15, 61, 58, 0.92) 64%, rgba(5, 20, 19, 0.98) 100%);
+  box-shadow:
+    inset -22px -26px 46px rgba(4, 18, 17, 0.86),
+    inset 14px 16px 34px rgba(245, 218, 191, 0.28),
+    inset 0 0 18px rgba(108, 21, 30, 0.42),
+    0 20px 50px -16px rgba(0, 0, 0, 0.65),
+    0 0 36px -8px rgba(108, 21, 30, 0.52);
+  border: 1px solid rgba(245, 218, 191, 0.34);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.group:hover .globe-sphere {
+  transform: scale(1.055);
+  box-shadow:
+    inset -20px -24px 42px rgba(4, 18, 17, 0.82),
+    inset 16px 18px 36px rgba(245, 218, 191, 0.38),
+    inset 0 0 22px rgba(168, 42, 56, 0.52),
+    0 24px 58px -16px rgba(0, 0, 0, 0.7),
+    0 0 48px -6px rgba(245, 218, 191, 0.36);
+}
+
+.globe-map-track {
+  position: absolute;
+  inset: 0;
+  width: 200%;
+  height: 100%;
+  display: flex;
+  animation: globeRotate 24s linear infinite;
+}
+
+.group:hover .globe-map-track {
+  animation-duration: 14s;
+}
+
+.globe-pin-pulse {
+  animation: pinPulse 2.2s ease-out infinite;
+}
+
+@keyframes globeRotate {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes pinPulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+/* ============================================================================
+   3D VOXEL ROYAL CHARACTER & WAVE ANIMATION
+   ============================================================================ */
+.mc-stage {
+  perspective: 950px;
+  transform-style: preserve-3d;
+}
+
+.mc-character-rig {
+  position: relative;
+  transform-style: preserve-3d;
+  animation: mcBodyIdle 4.8s ease-in-out infinite;
+}
+
+.mc-arm-wave {
+  transform-origin: 50% 10px;
+  transform-style: preserve-3d;
+  animation: mcWaveArm 2.1s ease-in-out infinite;
+}
+
+.mc-arm-idle {
+  transform-origin: 50% 10px;
+  transform-style: preserve-3d;
+  animation: mcArmCounter 4.8s ease-in-out infinite;
+}
+
+.mc-head-bob {
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+  animation: mcHeadTilt 4.8s ease-in-out infinite;
+}
+
+.mc-leg-left {
+  transform-origin: 50% 4px;
+  transform-style: preserve-3d;
+  animation: mcLegFront 4.8s ease-in-out infinite;
+}
+
+.mc-leg-right {
+  transform-origin: 50% 4px;
+  transform-style: preserve-3d;
+  animation: mcLegBack 4.8s ease-in-out infinite;
+}
+
+@keyframes mcBodyIdle {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0) rotateX(-8deg) rotateY(24deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotateX(-5deg) rotateY(10deg);
+  }
+}
+
+@keyframes mcWaveArm {
+  0% {
+    transform: rotateZ(148deg) rotateX(-14deg);
+  }
+  25% {
+    transform: rotateZ(124deg) rotateX(-20deg);
+  }
+  50% {
+    transform: rotateZ(158deg) rotateX(-14deg);
+  }
+  75% {
+    transform: rotateZ(126deg) rotateX(-20deg);
+  }
+  100% {
+    transform: rotateZ(148deg) rotateX(-14deg);
+  }
+}
+
+@keyframes mcArmCounter {
+  0%,
+  100% {
+    transform: rotateZ(-6deg) rotateX(12deg);
+  }
+  50% {
+    transform: rotateZ(-12deg) rotateX(-10deg);
+  }
+}
+
+@keyframes mcHeadTilt {
+  0%,
+  100% {
+    transform: rotateY(4deg) rotateZ(-2deg);
+  }
+  50% {
+    transform: rotateY(-5deg) rotateZ(3deg);
+  }
+}
+
+@keyframes mcLegFront {
+  0%,
+  100% {
+    transform: rotateX(10deg);
+  }
+  50% {
+    transform: rotateX(-10deg);
+  }
+}
+
+@keyframes mcLegBack {
+  0%,
+  100% {
+    transform: rotateX(-10deg);
+  }
+  50% {
+    transform: rotateX(10deg);
+  }
+}
+
+.mc-box-face {
+  position: absolute;
+  backface-visibility: hidden;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.mc-box-face-double {
+  position: absolute;
+  backface-visibility: visible;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+html.light .ambient-grain {
+  background-image: radial-gradient(rgba(108, 21, 30, 0.07) 1px, transparent 1px);
+}
+
+/* Respect Reduced Motion strictly */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .btn-bordo::after {
+    display: none;
+  }
+}

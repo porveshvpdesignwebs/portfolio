@@ -1,0 +1,32 @@
+{
+  "name": "porvesh-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Personal portfolio website for Porvesh — Gamer, Tech Enthusiast, Creator",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "db": "node scripts/start-local-db.mjs"
+  },
+  "dependencies": {
+    "@vercel/functions": "^3.9.0",
+    "framer-motion": "^11.15.0",
+    "lucide-react": "^0.468.0",
+    "mongodb": "^6.12.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "resend": "^4.0.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.7.0",
+    "autoprefixer": "^10.4.20",
+    "mongodb-memory-server": "^10.4.3",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "vite": "^6.0.3"
+  }
+}

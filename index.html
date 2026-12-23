@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary SEO Meta Tags -->
+    <title>Porvesh — Gamer • Tech Enthusiast • Creator</title>
+    <meta
+      name="title"
+      content="Porvesh — Gamer • Tech Enthusiast • Creator"
+    />
+    <meta
+      name="description"
+      content="Personal portfolio of Porvesh — a passionate gamer, Minecraft builder, Discord community member, and tech enthusiast pursuing 10th standard at Holy Innocent School."
+    />
+    <meta
+      name="keywords"
+      content="Porvesh, techripa, portfolio, gamer, Minecraft, Discord, tech enthusiast, creator, Holy Innocent School"
+    />
+    <meta name="author" content="Porvesh" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0F3D3A" />
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Porvesh — Gamer • Tech Enthusiast • Creator"
+    />
+    <meta
+      property="og:description"
+      content="Explore Porvesh's gaming passion, Discord community presence, tech interests, achievements, and goals."
+    />
+    <meta property="og:image" content="/favicon.svg" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="Porvesh — Gamer • Tech Enthusiast • Creator"
+    />
+    <meta
+      name="twitter:description"
+      content="Personal portfolio of Porvesh — Gamer, Tech Enthusiast, and Creator."
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <!-- Google Fonts: High-Contrast Editorial Display Serif + Clean Sans + Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent theme flash on first paint -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('porvesh-theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          var root = document.documentElement;
+          root.classList.remove('light', 'dark');
+          root.classList.add(theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute('content', theme === 'dark' ? '#071F1D' : '#F5DABF');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
